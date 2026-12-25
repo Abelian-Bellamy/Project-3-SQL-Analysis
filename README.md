@@ -8,10 +8,11 @@ Using PostgreSQL, I queried and analysed the data to identify patterns and trend
 
 ## Tools & Technologies
 
-- **PostgreSQL:** Database management and SQL analysis.
+- **PostgreSQL:** Relational database management and SQL analysis.
 - **SQL:** Data querying, aggregation, filtering, and analysis.
-- **Visual Studio Code:** Writing and managing SQL scripts.
-- **Git & GitHub:** Version control and project documentation.
+- **Python:** Automating CSV data import into PostgreSQL using `psycopg`.
+- **Visual Studio Code:** Writing and managing SQL and Python scripts.
+- **Git & GitHub:** Version control, code hosting, and project documentation.
 
 ## Business Questions
 
@@ -82,22 +83,46 @@ The following findings are based only on orders with a status of Shipped or Deli
 - Referral recorded the highest order value at **$58,417.01**.
 - Email recorded the lowest order value at **$35,594.15**.
 
-
 ## Project Structure
 
 ```text
 Project-3-SQL-Analysis/
 │
 ├── Project_3.sql
+├── Project_3_ecommerce_dataset.csv
+├── import_data.py
 └── README.md
 ```
 
-## How to Run
+## How to Use
 
-1. Install PostgreSQL.
-2. Open the SQL script (`Project_3.sql`) in a PostgreSQL-compatible SQL editor.
-3. Connect to the database containing the `ecommerce_orders` table.
-4. Execute the queries to reproduce the analysis.
+### Prerequisites
+- PostgreSQL
+- Python
+- Python package: `psycopg`
+
+### Setup and Execution
+
+1. Clone this repository to your local machine.
+2. Open the project folder in VS Code.
+3. Create a PostgreSQL database.
+4. Open `Project_3.sql` in pgAdmin or your preferred PostgreSQL environment and execute the `CREATE TABLE` statement to create the `ecommerce_orders` table.
+5. Install the required Python package:
+
+   ```bash
+   pip install "psycopg[binary]"
+   ```
+
+6. Run the Python import script from the project folder:
+
+   ```bash
+   py import_data.py
+   ```
+
+7. Enter your local PostgreSQL password when prompted.
+8. Once the data import is successful, execute the remaining SQL queries in `Project_3.sql` to reproduce the analysis.
+
+**Note:** Ensure your PostgreSQL connection details in `import_data.py` match your local database configuration. The CSV dataset and Python script should remain in the same project folder.
 
 ## Conclusion
 
