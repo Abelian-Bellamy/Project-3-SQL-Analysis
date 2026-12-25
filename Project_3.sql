@@ -20,17 +20,7 @@ CREATE TABLE ecommerce_orders (
     total_price NUMERIC(6,2)
 );
 
--- 2. DATA IMPORT
-    COPY ecommerce_orders
-    FROM 'C:\Users\USER\Documents\Project_3_ecommerce_dataset.csv'
-    WITH(
-        FORMAT csv,
-        HEADER true,
-        DELIMITER ','
-    );
-
-
--- 3. SALES PERFORMANCE
+-- 2. SALES PERFORMANCE
 -- Question 1: What is the total gross order value?
     SELECT
     SUM(total_price) AS gross_order_value
@@ -74,7 +64,7 @@ Two of the three highest-gross order value months occurred in 2023.*/
     ORDER BY shipped_delivered_revenue DESC;
 -- October 2023 generated the highest revenue from Shipped and Delivered orders, recording 36,899.08 across 28 orders.
 
--- 4. PRODUCT PERFORMANCE
+-- 3. PRODUCT PERFORMANCE
 -- Question 1: Which products generated the most gross order value?
     SELECT
         product,
@@ -108,7 +98,7 @@ Laptop ranked third at 192,126.56, while Phone recorded the lowest gross order v
 Chair also had the highest gross order value, reflecting its strong performance in both units sold and gross order value.
 However, it ranked third in revenue from Shipped and Delivered orders. */
 
--- 5. ORDER PERFORMANCE
+-- 4. ORDER PERFORMANCE
 -- Question 1: How many order are in each order status?
     SELECT
         order_status,
@@ -139,7 +129,7 @@ However, it ranked third in revenue from Shipped and Delivered orders. */
     GROUP BY product;
 -- Cancellation and return patterns differ by product — Chair leads cancellations, while Tablet leads returns.
 
--- 6. CUSTOMER BEHAVIOUR
+-- 5. CUSTOMER BEHAVIOUR
 
 -- Question 1. How many customers placed more than one order?
     SELECT
@@ -167,7 +157,7 @@ However, it ranked third in revenue from Shipped and Delivered orders. */
     ) AS customer_orders;
 -- Customers placed an average of 1.01 orders each, reflecting the low level of repeat purchasing in this dataset.
 
--- 7. PAYMENT METHOD
+-- 6. PAYMENT METHOD
 -- Question 1. Which payment methods are used most frequently?
     SELECT
         payment_method,
@@ -206,7 +196,7 @@ However, it ranked third in revenue from Shipped and Delivered orders. */
     ORDER BY average_order_value DESC;
 -- Credit Card orders had the highest average order value at 1,128, while Debit Card orders had the lowest at 1,002.
 
--- 8. REFERRAL SOURCES
+-- 7. REFERRAL SOURCES
 -- Question 1. Which referral sources generate the most orders?
     SELECT
         referral_source,
